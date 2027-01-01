@@ -3319,6 +3319,7 @@ process.stdout.write(JSON.stringify(resultList));
                 "prefix_lbrace <- check_ordered",
                 "stmt_export <- check_ordered",
                 "stmt_export <- semicolon",
+                "stmt_for <- check_mutation",
                 "stmt_switch <- check_ordered_case",
                 "whitage_default <- one_space_only"
             ]);

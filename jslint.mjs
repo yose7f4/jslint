@@ -8415,6 +8415,14 @@ function jslint_phase3_parse(state) {
                     the_variable.expression = name_list;
                 } else {
                     the_variable = parse_expression(110);
+                    if (token_nxt.id === "in" || token_nxt.id === "of") {
+
+// test_cause:
+// ["for(aa+bb in cc){}", "check_mutation", "bad_assignment_a", "+", 7]
+// ["for(aa+bb of cc){}", "check_mutation", "bad_assignment_a", "+", 7]
+
+                        check_mutation(the_variable);
+                    }
                 }
                 if (token_nxt.id !== "in" && token_nxt.id !== "of") {
 
